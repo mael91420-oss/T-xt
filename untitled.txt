@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPRÊME INVICTUS</title>
+
+<style>
+body {
+    font-family: monospace;
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: red;
+    margin: 0;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.85);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    background: rgba(10,0,0,0.9);
+    border: 1px solid red;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 650px;
+    width: 90%;
+    text-align: center;
+}
+
+.title {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: block;
+    margin: 10px auto;
+    padding: 14px;
+    background: red;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 60%;
+}
+
+.btn:hover {
+    background: darkred;
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <div class="box">
+
+    <div class="title">☠ SUPRÊME INVICTUS ☠</div>
+
+    <!-- BOUTONS -->
+    <div class="btn" onclick="sendMail('support')">📩 SUPPORT</div>
+    <div class="btn" onclick="sendMail('signalement')">⚠️ SIGNALER</div>
+    <div class="btn" onclick="sendMail('compte')">🔐 COMPTE</div>
+
+  </div>
+</div>
+
+<script>
+function sendMail(type){
+    let message = "";
+
+    if(type === "support"){
+        message = "Bonjour,\nJe souhaite obtenir de l'aide sur le site.";
+    }
+
+    if(type === "signalement"){
+        message = "Bonjour,\nJe souhaite signaler un problème ou un bug sur le site.";
+    }
+
+    if(type === "compte"){
+        message = "Bonjour,\nJe souhaite obtenir des informations sur mon compte.";
+    }
+
+    let url = "mailto:support@support.whatsapp.com"
+        + "?subject=" + encodeURIComponent(type)
+        + "&body=" + encodeURIComponent(message);
+
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
